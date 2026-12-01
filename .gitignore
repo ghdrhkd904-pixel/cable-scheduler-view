@@ -1,0 +1,6 @@
+*.sqlite3*
+*.db
+.env*
+pages-share.json
+*.key
+*.pem
