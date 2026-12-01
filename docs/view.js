@@ -31,7 +31,7 @@ function render(){
   const axisLabel=document.createElement('div');axisLabel.className='label';axisLabel.textContent='시험장 / 공간';
   const axisTime=document.createElement('div');axisTime.className='timeline';
   for(let date=start;date<=end;){const d=parse(date),next=iso(new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1))),limit=next>end?end:next;
-    const tick=document.createElement('span');tick.className='month-tick';tick.style.left=(days(start,date)/count*100)+'%';tick.style.width=((days(date,limit)+(next>end?1:0))/count*100)+'%';tick.textContent=d.getUTCFullYear()+'.'+String(d.getUTCMonth()+1).padStart(2,'0');axisTime.append(tick);date=next;}
+    const tick=document.createElement('span');tick.className='month-tick';tick.style.left=(days(start,date)/count*100)+'%';tick.style.width=((days(date,limit)+(next>end?1:0))/count*100)+'%';tick.textContent=d.getUTCFullYear()+'\n'+(d.getUTCMonth()+1)+'월';axisTime.append(tick);date=next;}
   axis.append(axisLabel,axisTime);$('chart').append(axis);
   const rowMap=new Map();
   for(const r of snapshot.resources){
@@ -66,7 +66,7 @@ async function refresh(){
     if(window.ScheduleReadModel)next=await window.ScheduleReadModel.load();
     else{const response=await fetch('./state',{cache:'no-store'});if(!response.ok)throw Error('최신 일정을 가져오지 못했습니다.');next=await response.json();}
     snapshot=next;
-    $('updated').textContent='Rev.'+String(snapshot.revision).padStart(3,'0')+' · 마지막 저장 '+(snapshot.updated?new Date(snapshot.updated).toLocaleString('ko-KR'):'없음')+(snapshot.published_at?' · 마지막 공유 '+new Date(snapshot.published_at).toLocaleString('ko-KR'):'')+' · 조회 '+new Date().toLocaleTimeString('ko-KR');render();
+    $('updated').textContent='Rev.'+String(snapshot.revision).padStart(3,'0')+' · 마지막 저장 '+(snapshot.updated?new Date(snapshot.updated).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}):'없음')+(snapshot.published_at?' · 마지막 공유 '+new Date(snapshot.published_at).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}):'')+' · 조회 '+new Date().toLocaleTimeString('ko-KR');render();
   }catch(error){$('error').textContent=(error.message||'공유 일정을 가져오지 못했습니다.')+(snapshot?' 현재 표시된 내용은 이전 조회 결과입니다.':'');}
 }
 $('apply').onclick=render;$('search').oninput=render;$('refresh').onclick=refresh;$('arrows').onchange=render;window.addEventListener('resize',()=>{if(snapshot)render();});refresh();setInterval(refresh,window.ScheduleReadModel?.interval||30000);

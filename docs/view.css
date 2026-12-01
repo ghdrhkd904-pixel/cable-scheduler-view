@@ -10,3 +10,5 @@
 .bar.assembly.staff-issue{background:#ffe4de repeating-linear-gradient(135deg,transparent 0 5px,#ca4c4680 5px 8px);border-color:#c84740;color:#91342e}
 
 .time-axis{min-height:48px;height:48px;position:sticky;top:0;z-index:5}.time-axis .label{background:#e4edf7}.month-tick{position:absolute;top:0;height:48px;border-left:1px solid #dce4ed;padding:14px 3px;overflow:hidden;white-space:nowrap;font-size:12px;background:#f5f8fc}.share-legend{font-size:14px}details{margin:12px 0}summary{cursor:pointer;padding:8px;color:#315d86}.bar.conflicted{background-image:repeating-linear-gradient(135deg,transparent 0 5px,#ca4c4680 5px 8px)}
+
+.month-tick{white-space:pre-line;line-height:19px;padding:4px 2px;text-align:center}
